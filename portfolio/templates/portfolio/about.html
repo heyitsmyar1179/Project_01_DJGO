@@ -1,0 +1,67 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}About — My Portfolio{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">About Me</h1>
+    <p class="page-sub">A little bit about who I am</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <!-- Left: Bio -->
+      <div class="about-bio">
+        <div class="about-avatar">
+          <div class="avatar-placeholder"><i class="fas fa-user"></i></div>
+        </div>
+        <h2>Hello! I'm <span class="accent">Your Name</span></h2>
+        <p>
+          I'm a full-stack developer with a passion for building clean and performant web
+          applications. I love working with Python and Django to create backend systems that
+          are both powerful and maintainable.
+        </p>
+        <p>
+          When I'm not coding, I enjoy learning new technologies, contributing to open source,
+          and exploring the ever-evolving world of software development.
+        </p>
+        <div class="about-details">
+          <div class="detail-item"><i class="fas fa-map-marker-alt"></i> Your City, Country</div>
+          <div class="detail-item"><i class="fas fa-envelope"></i> you@email.com</div>
+          <div class="detail-item"><i class="fas fa-globe"></i> Available for freelance</div>
+        </div>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Get In Touch</a>
+      </div>
+
+      <!-- Right: Timeline -->
+      <div class="about-timeline">
+        <h3 class="timeline-heading">Experience</h3>
+        {% if experiences %}
+        <div class="timeline">
+          {% for exp in experiences %}
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-header">
+                <h4>{{ exp.title }}</h4>
+                <span class="timeline-company">{{ exp.company }}</span>
+              </div>
+              <div class="timeline-meta">
+                <span>{{ exp.start_date|date:"M Y" }} — {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}</span>
+                {% if exp.location %}<span>· {{ exp.location }}</span>{% endif %}
+              </div>
+              <p>{{ exp.description }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty-note">Add experience from the <a href="/admin/">admin panel</a>.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
